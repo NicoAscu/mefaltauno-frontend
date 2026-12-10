@@ -146,7 +146,6 @@ textarea.caja { padding: 14px 16px; resize: vertical; }
 .ayuda { font-size: 12px; color: var(--texto-suave); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
 .chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--blanco); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .chip-activo { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
 

@@ -61,7 +61,7 @@ export default function Partidos({ usuario, zonas, irA }) {
           ))}
         </div>
 
-        <div className="chips chips-scroll" role="group" aria-label="Zona">
+        <div className="chips" role="group" aria-label="Zona">
           <button className={!zona ? 'chip chip-activo' : 'chip'} onClick={() => setZona(null)}>Todas</button>
           {zonas.map((z) => (
             <button key={z.id} className={z.id === zona ? 'chip chip-activo' : 'chip'}

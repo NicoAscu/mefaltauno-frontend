@@ -115,3 +115,18 @@ Cualquier error inesperado responde **500** sin mostrar detalles internos.
 | Que el comentario acepte hasta 200 caracteres | `backend/src/rutas/partidos.js` (`max: 140`), `Postularme.jsx` (`MAXIMO`) y `schema.sql` |
 | Cambiar la contraseña mínima | `backend/src/rutas/auth.js` (`password.length < 6`) |
 | Cambiar el color principal | `frontend/src/estilos.css` → `--violeta` |
+
+## Publicarlo online (opcional)
+
+La base ya está en Neon. Falta subir el backend a **Render** y el frontend a **Vercel** (los dos tienen plan gratis).
+
+1. **Backend en Render** → New → Web Service → conectá este repo y elegí la rama.
+   - Root Directory: `backend` · Build Command: `npm install` · Start Command: `npm start`
+   - En Environment agregá `DATABASE_URL` con la misma connection string de Neon.
+   - Al terminar te da una dirección tipo `https://me-falta-uno-api.onrender.com`. Probala con `/api/zonas`.
+2. **Conectá el frontend con el backend:** en `frontend/vercel.json` reemplazá `CAMBIAR-POR-TU-BACKEND.onrender.com` por la dirección de Render. Hacé commit y push.
+3. **Frontend en Vercel** → Add New → Project → este repo y la rama.
+   - Root Directory: `frontend` (Vercel detecta solo que es Vite).
+
+`vercel.json` hace que todo lo que empiece con `/api` vaya al backend, igual que el proxy de Vite en tu compu.
+En el plan gratis de Render el backend se duerme después de 15 minutos sin uso: la primera carga puede tardar cerca de un minuto.
