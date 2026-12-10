@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:ruta*",
-      "destination": "https://mefaltauno-frontend.onrender.com"
+      "destination": "https://mefaltauno-frontend.onrender.com/api/:ruta*"
     }
   ]
 }
