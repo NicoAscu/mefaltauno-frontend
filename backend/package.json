@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file=.env src/server.js",
-    "start": "node --env-file=.env src/server.js",
+    "start": "node src/server.js",
     "db:crear": "node --env-file=.env src/db/crear.js",
     "db:ejemplo": "node --env-file=.env src/db/ejemplo.js"
   },
