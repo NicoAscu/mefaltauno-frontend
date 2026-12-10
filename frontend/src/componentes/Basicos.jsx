@@ -2,10 +2,33 @@
 import Icono from './Icono.jsx'
 import { iniciales } from '../utilidades.js'
 
+// Ícono del logo: un "+1" (alguien que se suma al partido).
+// claro = fondo blanco con el "+1" en degradé, para usar arriba del degradé.
+export function MarcaLogo({ tamaño = 32, claro = false }) {
+  const id = claro ? 'degrade-marca-claro' : 'degrade-marca'
+  return (
+    <svg width={tamaño} height={tamaño} viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5B5FE0" />
+          <stop offset="1" stopColor="#FF4D5E" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="18" fill={claro ? '#FFFFFF' : `url(#${id})`} />
+      <g fill={claro ? `url(#${id})` : '#FFFFFF'} transform="translate(4 0) skewX(-10)">
+        <rect x="11" y="29" width="17" height="6" rx="2" />
+        <rect x="16.5" y="23.5" width="6" height="17" rx="2" />
+        <path d="M38 15 H47 V49 H39 V26 L33.5 29 V20.5 Z" />
+      </g>
+    </svg>
+  )
+}
+
 export function Logo({ claro = false }) {
   return (
-    <span className={claro ? 'logo logo-claro' : 'logo'}>
-      ME FALTA <span className="logo-uno">1</span>
+    <span className={claro ? 'logo logo-claro' : 'logo'} aria-label="Me Falta 1">
+      <MarcaLogo tamaño={claro ? 40 : 34} claro={claro} />
+      <span>ME FALTA <span className="logo-uno">1</span></span>
     </span>
   )
 }
