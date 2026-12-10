@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:ruta*",
+      "destination": "https://mefaltauno-frontend.onrender.com"
+    }
+  ]
+}
