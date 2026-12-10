@@ -1,62 +1,117 @@
-# Me Falta Uno — Frontend
+# Me Falta 1
 
-Web app para conseguir reemplazos de último momento en partidos de fútbol 5.
-Hecha con React + Vite.
+Web app para completar partidos de fútbol de último momento con jugadores de 15 a 30 años de la zona.
+El organizador publica cuántos le faltan, los jugadores se postulan y el organizador acepta a los que quiere
+viendo su porcentaje de asistencia.
+
+```
+me-falta-uno/
+├── backend/    API REST con Node.js + Express + PostgreSQL
+└── frontend/   Interfaz con React + Vite
+```
 
 ## Cómo correrlo
 
+Necesitás **Node.js 20.6 o más nuevo** (`node -v` para ver tu versión).
+
+### 1. Base de datos en la nube (Neon, gratis)
+
+1. Creá una cuenta en [neon.tech](https://neon.tech) y un proyecto nuevo (región São Paulo).
+2. En el panel, tocá **Connect** y copiá la **Connection string** (empieza con `postgresql://`).
+
+### 2. Backend
+
 ```bash
+cd backend
 npm install
-npm run dev
+cp .env.example .env        # en Windows: copy .env.example .env
 ```
 
-Después abrí la dirección que aparece en la terminal (normalmente http://localhost:5173).
+Abrí `.env` y pegá tu connection string en `DATABASE_URL`. Después:
 
-## Cómo está armado
-
-```
-src/
-├── main.jsx            Arranca la app
-├── App.jsx             Guarda los partidos y decide qué pantalla mostrar
-├── datos.js            Barrios, niveles y partidos de ejemplo
-├── utilidades.js       Funciones chicas: fechas y el texto "Faltan X"
-├── estilos.css         Todos los estilos (los colores están arriba de todo)
-├── pantallas/
-│   ├── Lista.jsx       1. Partidos que buscan jugadores + filtros
-│   ├── Detalle.jsx     2. Datos del partido + botón "Me sumo"
-│   ├── MeSumo.jsx      3. Formulario nombre + WhatsApp, y la confirmación
-│   └── Publicar.jsx    4. Formulario para publicar un partido
-└── componentes/        Piezas que se repiten en varias pantallas
-    ├── TarjetaPartido.jsx
-    ├── EtiquetaNivel.jsx
-    ├── CampoTexto.jsx
-    ├── BotonVolver.jsx
-    └── IconoUbicacion.jsx
+```bash
+npm run db:crear     # crea las tablas y carga las zonas
+npm run db:ejemplo   # opcional: carga usuarios y partidos de prueba
+npm run dev          # API en http://localhost:3000
 ```
 
-**Cómo se pasa de una pantalla a otra:** `App.jsx` tiene un estado `pantalla`
-('lista', 'detalle', 'meSumo' o 'publicar') y muestra la pantalla que corresponde.
-No usa react-router, para que sea más simple.
+Usuarios de prueba (contraseña `futbol123`): `tomas@mail.com` (organizador) y `julian@mail.com` (jugador).
 
-**Regla de negocio principal:** cada vez que alguien se suma, `faltan` baja en 1.
-Cuando llega a 0, el partido queda completo: desaparece de la lista y en el
-detalle el botón aparece desactivado.
+### 3. Frontend (en otra terminal)
 
-## Qué falta para la Fase 2
+```bash
+cd frontend
+npm install
+npm run dev          # abrí http://localhost:5173
+```
 
-Hoy los partidos están en `datos.js` y se pierden al recargar la página.
-En la Fase 2 se reemplaza por la API:
+Vite le pasa al backend todo lo que empieza con `/api` (está en `vite.config.js`).
 
-| Hoy (frontend solo)              | Fase 2 (con backend)            |
-| -------------------------------- | ------------------------------- |
-| `PARTIDOS_DE_EJEMPLO`            | `GET /partidos`                 |
-| Filtro en `Lista.jsx`            | `GET /partidos?barrio=&nivel=`  |
-| `publicarPartido` en `App.jsx`   | `POST /partidos`                |
-| `sumarJugador` en `App.jsx`      | `POST /partidos/:id/jugadores`  |
+## Base de datos
 
-## Ejemplos de cambios que te pueden pedir en vivo
+| Tabla | Qué guarda |
+| --- | --- |
+| `zonas` | Lista cerrada de barrios: Vicente López, Olivos, Núñez, Belgrano |
+| `usuarios` | Nombre, email, contraseña (hasheada), fecha de nacimiento, WhatsApp, zona, posición, nivel |
+| `sesiones` | Un token por cada vez que alguien ingresa |
+| `partidos` | Cancha, dirección, zona, fecha y hora, formato, categoría de edad, nivel, valor, cupos |
+| `postulaciones` | Jugador + partido, comentario, estado (pendiente / aceptada / rechazada) y si vino |
 
-- **Agregar un barrio:** sumarlo a `BARRIOS` en `datos.js`.
-- **Cambiar el máximo de jugadores que pueden faltar:** el `Math.min(9, ...)` en `Publicar.jsx`.
-- **Agregar un filtro por fecha:** un `useState` y un `.filter(...)` más en `Lista.jsx`.
-- **Cambiar el color principal:** `--verde` en `estilos.css`.
+Está normalizada: la zona se guarda una sola vez en `zonas` y el resto guarda su `id`.
+Lo que se puede calcular no se guarda: cuántos faltan, el estado del partido y el porcentaje de asistencia.
+El esquema completo está en `backend/src/db/schema.sql`.
+
+## API
+
+Todas las rutas empiezan con `/api`. Las marcadas con 🔒 necesitan el encabezado `Authorization: Bearer <token>`.
+
+| Método | Ruta | Qué hace | Respuestas |
+| --- | --- | --- | --- |
+| GET | `/zonas` | Lista de zonas | 200 |
+| POST | `/auth/registro` | Crea la cuenta y devuelve el token | 201, 400, 409 |
+| POST | `/auth/login` | Ingresa y devuelve el token | 200, 400, 401 |
+| POST | `/auth/logout` 🔒 | Cierra la sesión | 204, 401 |
+| GET | `/auth/yo` 🔒 | Mis datos y mi % de asistencia | 200, 401 |
+| GET | `/partidos?zona=1&fecha=2026-12-10` 🔒 | Partidos activos filtrados | 200, 400, 401 |
+| GET | `/partidos/:id` 🔒 | Detalle y si me puedo postular | 200, 401, 404 |
+| POST | `/partidos` 🔒 | Publicar un faltante | 201, 400, 401 |
+| POST | `/partidos/:id/postulaciones` 🔒 | Postularme con comentario | 201, 400, 401, 403, 404, 409 |
+| GET | `/partidos/:id/postulaciones` 🔒 | Postulantes (solo el organizador) | 200, 401, 403, 404 |
+| PATCH | `/postulaciones/:id` 🔒 | Aceptar o rechazar | 200, 400, 401, 403, 404, 409 |
+| PATCH | `/postulaciones/:id/asistencia` 🔒 | Marcar si vino | 200, 400, 401, 403, 404, 409 |
+| GET | `/mis-partidos` 🔒 | Lo que organizo y a lo que me postulé | 200, 401 |
+
+Qué significa cada código: **400** datos inválidos (con el detalle por campo), **401** no ingresaste,
+**403** no tenés permiso, **404** no existe, **409** choca con el estado actual (ya te postulaste, está completo, ya empezó).
+Cualquier error inesperado responde **500** sin mostrar detalles internos.
+
+## Reglas de negocio (dónde están en el código)
+
+| Regla | Archivo |
+| --- | --- |
+| Solo personas de 15 a 30 años pueden registrarse | `backend/src/rutas/auth.js` |
+| Solo te podés postular si tu edad entra en la categoría del partido | `backend/src/partidos.js` → `motivoParaNoPostularse` |
+| No te podés postular a tu propio partido ni dos veces al mismo | `backend/src/partidos.js` |
+| Al aceptar se ocupa un cupo; sin cupos el partido queda Completo y los pendientes pasan a rechazados | `backend/src/rutas/postulaciones.js` |
+| El WhatsApp se ve recién cuando el organizador acepta | `backend/src/rutas/partidos.js` y `misPartidos.js` |
+| Si llega la hora y no se completó, el partido deja de mostrarse | `backend/src/rutas/partidos.js` (`p.fecha_hora > ahora`) |
+| La asistencia se marca solo después del partido y solo a aceptados | `backend/src/rutas/postulaciones.js` |
+
+## Seguridad y validaciones
+
+- Las contraseñas se guardan con `scrypt` (hash + sal), nunca en texto.
+- Todas las consultas usan parámetros (`$1`, `$2`…), así no hay inyección SQL.
+- Los textos se limpian (sin `<` `>`, sin espacios de más) y tienen largo máximo.
+- Las opciones (zona, posición, nivel, formato, categoría) solo aceptan valores de la lista.
+- El body de los pedidos está limitado a 10 KB.
+
+## Cambios que te pueden pedir en vivo
+
+| Pedido | Dónde se cambia |
+| --- | --- |
+| Agregar una zona | `INSERT INTO zonas (nombre) VALUES ('Florida');` en la consola SQL de Neon. El frontend la toma sola |
+| Filtrar también por nivel | `backend/src/rutas/partidos.js`: otra condición como la de `zona`. Y en `Partidos.jsx`, otros chips |
+| Cambiar el máximo de cupos | `backend/src/rutas/partidos.js` (`cupos`) y `Publicar.jsx` (`Math.min(10, …)`) |
+| Que el comentario acepte hasta 200 caracteres | `backend/src/rutas/partidos.js` (`max: 140`), `Postularme.jsx` (`MAXIMO`) y `schema.sql` |
+| Cambiar la contraseña mínima | `backend/src/rutas/auth.js` (`password.length < 6`) |
+| Cambiar el color principal | `frontend/src/estilos.css` → `--violeta` |

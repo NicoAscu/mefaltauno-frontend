@@ -1,0 +1,174 @@
+/* ================= Identidad "Me Falta 1" =================
+   Los colores son los mismos que las variables del Figma (colección "Identidad v2"). */
+:root {
+  --menta: #eaf7f2;
+  --blanco: #ffffff;
+  --tinta: #14152b;
+  --texto-suave: #5d6178;
+  --borde: #dadde4;
+  --violeta: #5b5fe0;
+  --violeta-oscuro: #3f43b8;
+  --violeta-claro: #dcddfb;
+  --coral: #ff4d5e;
+  --coral-claro: #ffe1e4;
+  --coral-texto: #b3192b;
+  --verde-claro: #ddf5e7;
+  --verde-texto: #136b3c;
+  --amarillo-claro: #fff1cc;
+  --amarillo-texto: #8a5a00;
+  --gris-claro: #eef0f5;
+  --degrade: linear-gradient(135deg, var(--violeta), var(--coral));
+  --titulos: 'Archivo', system-ui, sans-serif;
+  --numeros: 'Archivo Black', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9e6e0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--tinta); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Estructura ---------- */
+.pantalla { max-width: 430px; min-height: 100vh; margin: 0 auto; background: var(--menta); display: flex; flex-direction: column; }
+.contenido { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 12px 20px 28px; }
+.encabezado { padding: 24px 20px 4px; display: flex; flex-direction: column; gap: 4px; }
+.fila { display: flex; align-items: center; gap: 12px; }
+.fila-entre { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crece { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.centrado { text-align: center; }
+
+/* ---------- Textos ---------- */
+.logo { font-family: var(--titulos); font-style: italic; font-weight: 900; font-size: 24px; letter-spacing: -0.5px; }
+.logo-uno { color: var(--coral); }
+.logo-claro { color: var(--blanco); font-size: 28px; }
+.logo-claro .logo-uno { color: var(--tinta); }
+.titulo, .titulo-barra, .subtitulo, .titular, .titulo-tarjeta, .titulo-portada {
+  font-family: var(--titulos); font-style: italic; font-weight: 800; margin: 0;
+}
+.titulo { font-size: 26px; }
+.titulo.grande { font-size: 30px; }
+.titulo-barra { font-size: 20px; }
+.subtitulo { font-size: 20px; margin-top: 4px; }
+.subtitulo small { font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; font-size: 13px; color: var(--texto-suave); }
+.titular { font-size: 34px; line-height: 1.05; }
+.titulo-tarjeta { font-size: 19px; display: block; }
+.texto-suave { color: var(--texto-suave); }
+.chico { font-size: 13px; display: block; }
+.hora-grande { font-family: var(--numeros); font-size: 24px; }
+.hora-grande small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--texto-suave); }
+.cargando, .vacio { text-align: center; color: var(--texto-suave); padding: 24px 8px; }
+.vacio { background: var(--blanco); border-radius: 20px; font-size: 14px; }
+
+/* ---------- Degradé (portadas y tarjetas destacadas) ---------- */
+.degrade { background: var(--degrade); color: var(--blanco); }
+.portada { padding: 72px 28px 40px; border-radius: 0 0 40px 40px; display: flex; flex-direction: column; gap: 12px; }
+.portada p { font-size: 16px; font-weight: 500; }
+.destacado { border: none; border-radius: 24px; padding: 18px 20px; text-align: left; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.sobretitulo { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.dato-chico { font-size: 13px; font-weight: 600; display: block; }
+.hora-destacada { font-family: var(--numeros); font-size: 30px; }
+.portada-partido { border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.titulo-portada { font-size: 30px; }
+.hora-portada { font-family: var(--numeros); font-size: 34px; display: block; }
+.abajo { align-items: flex-end; }
+.pildora-blanca { background: var(--blanco); color: var(--coral-texto); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+.barra-cupos { display: flex; gap: 6px; }
+.barra-cupos span { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); }
+.barra-cupos span.lleno { background: var(--blanco); }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta { background: var(--blanco); border: none; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; }
+.tarjeta-partido { padding: 18px; gap: 10px; }
+.tarjeta-partido:hover, button.tarjeta:hover { outline: 2px solid var(--violeta-claro); }
+.sin-estilo { background: none; border: none; padding: 0; text-align: left; width: 100%; }
+.con-icono { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--gris-claro); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+.tag-violeta { background: var(--violeta-claro); color: var(--violeta-oscuro); }
+.tag-coral { background: var(--coral-claro); color: var(--coral-texto); }
+.tag-transparente { background: rgba(255, 255, 255, 0.22); color: var(--blanco); }
+.comentario { background: var(--menta); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 500; }
+.asistencia { display: flex; flex-direction: column; align-items: flex-end; }
+.asistencia strong { font-family: var(--numeros); font-size: 18px; color: var(--verde-texto); font-weight: 400; }
+.asistencia strong.nuevo { color: var(--texto-suave); }
+.asistencia small { font-size: 11px; color: var(--texto-suave); }
+
+.lista-datos { list-style: none; margin: 0; padding: 0; background: var(--blanco); border-radius: 24px; }
+.lista-datos li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.lista-datos small { display: block; font-size: 12px; color: var(--texto-suave); }
+.icono-caja { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--menta); display: grid; place-items: center; }
+.icono-caja.amarillo { background: var(--amarillo-claro); color: var(--amarillo-texto); }
+
+/* ---------- Avatar y estados ---------- */
+.avatar { width: 44px; height: 44px; flex: none; border-radius: 999px; display: grid; place-items: center; font-family: var(--numeros); font-size: 15px; }
+.avatar-violeta { background: var(--violeta-claro); color: var(--violeta-oscuro); }
+.avatar-coral { background: var(--coral-claro); color: var(--coral-texto); }
+.estado { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; flex: none; }
+.estado .punto { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+.estado-pendiente { background: var(--amarillo-claro); color: var(--amarillo-texto); }
+.estado-aceptada { background: var(--verde-claro); color: var(--verde-texto); }
+.estado-rechazada { background: var(--coral-claro); color: var(--coral-texto); }
+.estado-completo { background: var(--gris-claro); color: var(--texto-suave); }
+
+.aviso { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 600; background: var(--violeta-claro); color: var(--violeta-oscuro); }
+.aviso svg { flex: none; }
+.aviso-error { background: var(--coral-claro); color: var(--coral-texto); }
+.aviso-ok { background: var(--verde-claro); color: var(--verde-texto); }
+.tarjeta .aviso:not(.aviso-ok):not(.aviso-error) { background: var(--gris-claro); color: var(--texto-suave); font-weight: 500; }
+
+/* ---------- Botones ---------- */
+.boton { width: 100%; min-height: 54px; border: none; border-radius: 999px; font-weight: 700; font-size: 16px; }
+.boton-principal { background: var(--violeta); color: var(--blanco); }
+.boton-principal:hover:not(:disabled) { background: var(--violeta-oscuro); }
+.boton-oscuro { background: var(--tinta); color: var(--blanco); }
+.boton-secundario { background: var(--blanco); color: var(--tinta); border: 1.5px solid var(--tinta); }
+.boton-desactivado, .boton:disabled { background: var(--gris-claro); color: var(--texto-suave); border: none; }
+.chico-alto { min-height: 44px; font-size: 15px; }
+.link { background: none; border: none; padding: 0; color: var(--violeta-oscuro); font-weight: 700; }
+.boton-redondo { width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid var(--borde); background: var(--blanco); display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+.boton-redondo.oscuro { background: var(--tinta); color: var(--blanco); border: none; }
+.boton-redondo.blanco { border: none; color: var(--tinta); }
+
+.barra-volver { display: flex; align-items: center; gap: 12px; padding: 20px 20px 8px 16px; }
+
+/* ---------- Formularios ---------- */
+.campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sin-borde { border: none; margin: 0; padding: 0; }
+.etiqueta { font-size: 14px; font-weight: 700; padding: 0; }
+.caja { width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid var(--borde); border-radius: 16px; background: var(--blanco); font-size: 15px; font-weight: 500; }
+textarea.caja { padding: 14px 16px; resize: vertical; }
+.caja:focus { outline: 2px solid var(--violeta); outline-offset: 1px; }
+.caja-error { border: 1.5px solid var(--coral); }
+.error { font-size: 13px; font-weight: 600; color: var(--coral-texto); }
+.ayuda { font-size: 12px; color: var(--texto-suave); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+.chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--blanco); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.chip-activo { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+
+.tira-dias { display: flex; justify-content: space-between; background: var(--violeta-claro); border-radius: 24px; padding: 6px; }
+.dia { width: 52px; height: 64px; border: none; border-radius: 16px; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.dia strong { font-family: var(--numeros); font-size: 18px; font-weight: 400; }
+.dia span { font-size: 12px; font-weight: 600; color: var(--texto-suave); }
+.dia-activo { background: var(--tinta); color: var(--blanco); }
+.dia-activo span { color: var(--blanco); }
+
+.contador { display: flex; align-items: center; justify-content: space-between; background: var(--blanco); border: 1px solid var(--borde); border-radius: 999px; padding: 8px 8px 8px 16px; }
+.contador .numero { font-family: var(--numeros); font-size: 22px; min-width: 28px; text-align: center; }
+
+.opcion-asistencia { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--borde); background: var(--blanco); font-size: 13px; font-weight: 700; color: var(--texto-suave); flex: none; }
+.opcion-asistencia.vino { background: var(--verde-claro); color: var(--verde-texto); border: 1.5px solid var(--verde-texto); }
+.opcion-asistencia.no-vino { background: var(--coral-claro); color: var(--coral-texto); border: 1.5px solid var(--coral-texto); }
+
+/* ---------- Navegación inferior ---------- */
+/* Una tarjeta o encabezado que además es fila: los elementos van uno al lado del otro. */
+.tarjeta.fila, .tarjeta.fila-entre, .encabezado.fila-entre, .destacado.fila { flex-direction: row; }
+.destacado.fila { align-items: center; }
+
+.navegacion { position: sticky; bottom: 0; margin: 0 16px 20px; display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 999px; box-shadow: 0 6px 18px rgba(20, 21, 43, 0.08); }
+.nav-item { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border: none; border-radius: 999px; background: none; color: var(--texto-suave); font-weight: 700; font-size: 14px; }
+.nav-activo { background: var(--tinta); color: var(--blanco); padding: 0 18px; }

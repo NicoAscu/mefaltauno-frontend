@@ -1,0 +1,19 @@
+{
+  "name": "me-falta-uno-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "db:crear": "node --env-file=.env src/db/crear.js",
+    "db:ejemplo": "node --env-file=.env src/db/ejemplo.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
