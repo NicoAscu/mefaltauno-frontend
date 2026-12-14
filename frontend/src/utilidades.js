@@ -24,7 +24,7 @@ export function dia(fechaHora) {
 }
 
 // Los próximos 'cantidad' días, para la tira de fechas.
-export function proximosDias(cantidad = 6) {
+export function proximosDias(cantidad = 5) {
   return Array.from({ length: cantidad }, (_, i) => {
     const d = new Date(Date.now() + i * 864e5)
     const fecha = fechaArgentina(d)
