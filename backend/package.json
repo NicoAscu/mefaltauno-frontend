@@ -7,7 +7,8 @@
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node src/server.js",
     "db:crear": "node --env-file=.env src/db/crear.js",
-    "db:ejemplo": "node --env-file=.env src/db/ejemplo.js"
+    "db:ejemplo": "node --env-file=.env src/db/ejemplo.js",
+    "db:ejemplo-grande": "node --env-file=.env src/db/ejemplo-grande.js"
   },
   "dependencies": {
     "express": "^4.21.2",

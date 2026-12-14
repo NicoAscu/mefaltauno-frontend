@@ -32,6 +32,7 @@ Abrí `.env` y pegá tu connection string en `DATABASE_URL`. Después:
 ```bash
 npm run db:crear     # crea las tablas y carga las zonas
 npm run db:ejemplo   # opcional: carga usuarios y partidos de prueba
+npm run db:ejemplo-grande   # opcional: lo mismo pero con muchos más datos (31 usuarios, 32 partidos)
 npm run dev          # API en http://localhost:3000
 ```
 
